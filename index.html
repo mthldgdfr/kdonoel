@@ -26,7 +26,6 @@
                         'float': 'float 4s ease-in-out infinite',
                         'shake': 'shake 0.45s cubic-bezier(.36,.07,.19,.97) both',
                         'fade-in-up': 'fadeInUp 0.7s ease-out forwards',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                     },
                     keyframes: {
                         float: {
@@ -59,7 +58,7 @@
 
         /* Effet Glassmorphism (verre dépoli) pour la carte centrale */
         .glass-card {
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.9);
@@ -93,29 +92,90 @@
     <main class="w-full max-w-lg relative z-10">
 
         <!-- =================================================================== -->
-        <!-- ÉCRAN 1 : ÉCRAN DE VERROUILLAGE / SAISIE DU CODE SECRET             -->
+        <!-- ÉCRAN 0 : ACCUEIL "SURPRISE" AVEC BOUTON "PRÊTS ?"                  -->
         <!-- =================================================================== -->
-        <section id="lock-screen" class="glass-card rounded-3xl p-7 sm:p-10 text-center transition-all duration-500">
-            
-            <!-- Icône cadeau animée -->
-            <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center shadow-lg shadow-amber-500/25 mb-6 animate-float">
-                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
-                </svg>
+        <section id="welcome-screen" class="glass-card rounded-3xl p-7 sm:p-10 text-center transition-all duration-500">
+            <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-500 flex items-center justify-center shadow-lg shadow-orange-500/25 mb-6 animate-float text-3xl sm:text-4xl select-none">
+                🎄
             </div>
 
-            <!-- Titre et sous-titre accueillants -->
             <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-amber-100 text-amber-800 mb-3">
-                Surprise Privée ✨
+                Surprise
             </span>
-            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-3 leading-tight">
-                Une surprise t'attend...
-            </h1>
-            <p class="text-slate-600 text-sm sm:text-base mb-7 leading-relaxed">
-                Entre le code secret ci-dessous pour découvrir quel cadeau j'ai préparé spécialement pour toi.
-            </p>
 
-            <!-- Formulaire de saisie du code -->
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-5 leading-tight">
+                Coucou les amoureux !
+            </h1>
+
+            <div class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-4 sm:p-5 mb-7 text-left">
+                <p id="story-intro" class="text-sm sm:text-base text-amber-950 leading-relaxed font-medium">
+                    <!-- Fil conducteur injecté depuis CONFIG -->
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="start-game-btn"
+                class="w-full py-4 px-6 rounded-2xl font-bold text-white text-base sm:text-lg bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:via-orange-600 hover:to-rose-600 active:scale-[0.98] shadow-xl shadow-orange-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+            >
+                <span id="start-game-btn-text">Prêts ?</span>
+                <span class="text-xl">🚀</span>
+            </button>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- ÉCRAN 1 : PARCOURS DES 3 ÉNIGMES PROGRESSIVES                       -->
+        <!-- =================================================================== -->
+        <section id="lock-screen" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-center transition-all duration-500">
+            
+            <!-- Barre de progression des 3 énigmes -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2 px-1">
+                    <span id="step-label" class="uppercase tracking-wider text-amber-800">Énigme 1 / 3</span>
+                    <span id="step-percent" class="text-amber-700">33%</span>
+                </div>
+                <div class="w-full h-2.5 bg-amber-100/80 rounded-full overflow-hidden p-0.5 border border-amber-200/60">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-full transition-all duration-500 ease-out" style="width: 33%"></div>
+                </div>
+            </div>
+
+            <!-- 3 pastilles / badges de progression thématiques -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
+                <div id="badge-0" class="rounded-2xl p-2.5 bg-amber-50/90 border border-amber-300 transition-all duration-300">
+                    <div class="text-[10px] uppercase tracking-wider font-bold text-amber-800">1 • OSS 117</div>
+                    <div id="badge-val-0" class="text-xs font-semibold text-amber-700 mt-0.5">⏳ En cours</div>
+                </div>
+                <div id="badge-1" class="rounded-2xl p-2.5 bg-white/60 border border-amber-200/70 transition-all duration-300">
+                    <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">2 • Triathlon</div>
+                    <div id="badge-val-1" class="text-xs font-semibold text-slate-400 mt-0.5">🔒 À venir</div>
+                </div>
+                <div id="badge-2" class="rounded-2xl p-2.5 bg-white/60 border border-amber-200/70 transition-all duration-300">
+                    <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">3 • Bière</div>
+                    <div id="badge-val-2" class="text-xs font-semibold text-slate-400 mt-0.5">🔒 À venir</div>
+                </div>
+            </div>
+
+            <!-- Icône thématique dynamique -->
+            <div id="step-icon" class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center shadow-lg shadow-amber-500/25 mb-5 animate-float text-3xl sm:text-4xl select-none">
+                🕵️‍♂️
+            </div>
+
+            <!-- Badge thématique et titre de l'énigme -->
+            <span id="step-theme" class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-amber-100 text-amber-800 mb-2.5">
+                Énigme 1 • OSS 117
+            </span>
+            <h2 id="step-title" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-3 leading-tight">
+                La réplique culte
+            </h2>
+
+            <!-- Énoncé clair et bien visible de l'énigme -->
+            <div class="bg-white/80 rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-sm mb-6">
+                <p id="step-question" class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+                    <!-- Énoncé injecté immédiatement au chargement -->
+                </p>
+            </div>
+
+            <!-- Formulaire de réponse -->
             <form id="code-form" class="space-y-4" novalidate>
                 <div id="input-wrapper" class="relative">
                     <input 
@@ -123,31 +183,30 @@
                         id="secret-input" 
                         autocomplete="off"
                         autocapitalize="characters"
-                        placeholder="Entre le code secret..."
-                        aria-label="Code secret"
-                        class="w-full px-5 py-4 text-center text-lg sm:text-xl font-bold tracking-widest uppercase rounded-2xl bg-white/90 border-2 border-amber-200/80 text-slate-800 placeholder:text-slate-400 placeholder:font-normal placeholder:tracking-normal placeholder:normal-case focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 transition-all shadow-sm"
+                        placeholder="Ta réponse ici..."
+                        aria-label="Réponse à l'énigme"
+                        class="w-full px-5 py-4 text-center text-base sm:text-lg font-bold tracking-wider uppercase rounded-2xl bg-white/95 border-2 border-amber-200/80 text-slate-800 placeholder:text-slate-400 placeholder:font-normal placeholder:tracking-normal placeholder:normal-case focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 transition-all shadow-sm"
                     >
                 </div>
 
-                <!-- Message d'erreur bienveillant (masqué par défaut) -->
-                <div id="error-message" class="hidden text-sm font-medium text-rose-600 bg-rose-50/90 border border-rose-200 rounded-xl py-2.5 px-4 transition-all">
-                    Oups ! Ce n'est pas le bon code. Essaie encore ou regarde l'indice ci-dessous 💫
-                </div>
+                <!-- Message de retour (encouragement ou validation) -->
+                <div id="feedback-message" class="hidden text-sm font-medium rounded-xl py-2.5 px-4 transition-all"></div>
 
-                <!-- Bouton de déverrouillage -->
+                <!-- Bouton de validation -->
                 <button 
                     type="submit"
+                    id="submit-btn"
                     class="w-full py-4 px-6 rounded-2xl font-semibold text-white text-base sm:text-lg bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:via-orange-600 hover:to-rose-600 active:scale-[0.98] shadow-lg shadow-orange-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
                 >
-                    <span>Débloquer mon cadeau</span>
+                    <span id="submit-btn-text">Valider</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                 </button>
             </form>
 
-            <!-- Bouton d'indice optionnel et discret -->
-            <div class="mt-6 pt-5 border-t border-slate-200/60">
+            <!-- Bouton d'indice optionnel -->
+            <div class="mt-6 pt-4 border-t border-slate-200/60">
                 <button 
                     type="button" 
                     id="hint-toggle"
@@ -156,31 +215,70 @@
                     <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
                     </svg>
-                    <span>Besoin d'un petit indice ?</span>
+                    <span>Besoin d'un indice ?</span>
                 </button>
                 <p id="hint-text" class="hidden mt-2 text-xs sm:text-sm text-amber-800 bg-amber-50/90 border border-amber-200/70 rounded-xl p-3">
-                    <!-- Texte de l'indice injecté dynamiquement depuis la configuration JS -->
+                    <!-- Texte de l'indice injecté dynamiquement -->
                 </p>
             </div>
         </section>
 
 
         <!-- =================================================================== -->
-        <!-- ÉCRAN 2 : RÉVÉLATION DU CADEAU (UNE LISEUSE KINDLE)                 -->
+        <!-- ÉCRAN 2A : MOT PERSONNEL AVANT LA RÉVÉLATION FINALE (TEMPS 1)       -->
+        <!-- =================================================================== -->
+        <section id="intro-reveal-screen" class="hidden glass-card rounded-3xl p-7 sm:p-10 text-center">
+            
+            <!-- Badge de réussite -->
+            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 mb-5 shadow-sm">
+                <span>✨ 3/3 Énigmes résolues !</span>
+            </div>
+
+            <!-- Icône chaleureuse animée -->
+            <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-400 to-rose-500 flex items-center justify-center shadow-lg shadow-orange-500/25 mb-6 animate-float text-3xl sm:text-4xl select-none">
+                💌
+            </div>
+
+            <!-- Titre chaleureux -->
+            <h2 id="intro-reveal-title" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-5 leading-tight">
+                <!-- Injecté depuis CONFIG -->
+            </h2>
+
+            <!-- Encadré avec votre message personnel -->
+            <div class="bg-white/85 rounded-2xl p-5 sm:p-6 border border-amber-200/80 shadow-sm mb-7">
+                <p id="intro-reveal-text" class="text-slate-700 text-base sm:text-lg leading-relaxed font-medium">
+                    <!-- Injecté depuis CONFIG -->
+                </p>
+            </div>
+
+            <!-- Bouton principal "Je veux savoir ce que c'est" pour dévoiler le cadeau -->
+            <button 
+                type="button" 
+                id="reveal-gift-btn"
+                class="w-full py-4 px-6 rounded-2xl font-bold text-white text-base sm:text-lg bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:via-orange-600 hover:to-rose-600 active:scale-[0.98] shadow-xl shadow-orange-500/30 transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+                <span id="reveal-gift-btn-text">Je veux savoir ce que c'est</span>
+                <span class="text-xl">🎁</span>
+            </button>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- ÉCRAN 2B : RÉVÉLATION DU CADEAU (UNE LISEUSE KINDLE - TEMPS 2)      -->
         <!-- =================================================================== -->
         <section id="reveal-screen" class="hidden glass-card rounded-3xl p-7 sm:p-10 text-center">
             
             <!-- Badge de célébration -->
-            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 mb-4 shadow-sm">
-                <span>🎉 Code validé ! Surprise débloquée</span>
+            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-100 text-amber-800 mb-4 shadow-sm">
+                <span>🎉 Votre surprise est révélée !</span>
             </div>
 
             <!-- Titre principal de révélation -->
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-2 leading-tight">
-                Félicitations !
+                Votre cadeau est...
             </h2>
-            <p class="text-lg sm:text-xl font-medium text-amber-700 mb-6">
-                Ton cadeau est... <strong class="font-bold text-slate-900 underline decoration-amber-400 decoration-4 underline-offset-4">Une liseuse Kindle !</strong>
+            <p class="text-xl sm:text-2xl font-bold text-amber-700 mb-6">
+                <span id="gift-name-title" class="text-slate-900 underline decoration-amber-400 decoration-4 underline-offset-4">Une liseuse Kindle !</span>
             </p>
 
             <!-- Illustration SVG détaillée et élégante d'une liseuse Kindle -->
@@ -209,9 +307,12 @@
                                 </svg>
                             </div>
 
-                            <!-- Citation affichée sur l'écran de la Kindle -->
-                            <p class="font-serif italic text-sm sm:text-base text-center text-slate-900 leading-snug my-2">
-                                « Des milliers d'histoires à emporter partout avec toi... »
+                            <!-- Message chaleureux sur l'écran E-Ink -->
+                            <p class="font-serif italic text-base sm:text-lg font-bold text-center text-slate-900 leading-snug my-1">
+                                « Bonne lecture ! »
+                            </p>
+                            <p class="font-serif italic text-xs text-center text-slate-600 leading-snug mb-2">
+                                Des milliers d'histoires à emporter partout avec vous...
                             </p>
 
                             <!-- Lignes de texte simulées façon roman -->
@@ -238,14 +339,24 @@
                 </div>
             </div>
 
-            <!-- Message personnalisé chaleureux -->
-            <div class="bg-white/75 rounded-2xl p-4 sm:p-5 border border-amber-100 shadow-sm mb-6">
+            <!-- Message personnalisé chaleureux sur les futures lectures et voyages -->
+            <div class="bg-white/75 rounded-2xl p-4 sm:p-5 border border-amber-100 shadow-sm mb-4">
                 <p id="personal-message" class="text-slate-700 text-sm sm:text-base leading-relaxed">
                     <!-- Le message personnalisé est injecté depuis la configuration JS -->
                 </p>
             </div>
 
-            <!-- Boutons d'actions secondaires (relancer les confettis / reverrouiller) -->
+            <!-- Détails logistiques de fin avec livraison par les lutins -->
+            <div class="bg-amber-50/85 rounded-2xl px-4 py-3 border border-amber-200/70 mb-6">
+                <p class="text-[11px] uppercase tracking-wider font-bold text-amber-800 mb-1">
+                    📦 Détails logistiques
+                </p>
+                <p id="logistics-message" class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                    <!-- Injecté depuis CONFIG -->
+                </p>
+            </div>
+
+            <!-- Boutons d'actions secondaires (relancer les confettis / rejouer) -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button 
                     type="button" 
@@ -260,9 +371,9 @@
                     class="w-full sm:w-auto px-5 py-3 rounded-xl font-medium text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                     </svg>
-                    <span>Reverrouiller</span>
+                    <span>Rejouer / Réinitialiser</span>
                 </button>
             </div>
 
@@ -270,235 +381,391 @@
 
     </main>
 
-    <!-- =================================================================== -->
-    <!-- SCRIPT DE CONFIGURATION ET D'INTERACTIVITÉ                          -->
-    <!-- =================================================================== -->
-    <script>
-        /**
-         * ===================================================================
-         * CONFIGURATION FACILE À PERSONNALISER
-         * Modifie simplement les valeurs ci-dessous selon tes envies !
-         * ===================================================================
-         */
-        const CONFIG = {
-            // 1. Le code secret à deviner (la vérification ignore les majuscules/minuscules et espaces)
-            secretCode: "LECTURE",
+<!-- =================================================================== -->
+<!-- SCRIPT DE CONFIGURATION ET D'INTERACTIVITÉ                          -->
+<!-- =================================================================== -->
+<script>
+    /**
+     * ===================================================================
+     * CONFIGURATION FACILE À PERSONNALISER
+     * Tu peux modifier librement les 3 énigmes, les réponses acceptées,
+     * les indices, le mot personnel (Temps 1) et la révélation finale (Temps 2) !
+     * ===================================================================
+     */
+    const CONFIG = {
+        // Fil conducteur dès la première page
+        storyIntro: "Un petit cadeau de Noël vous attend, car ça nous tenait fort à cœur de vous offrir ce petit quelque chose, pour plein de raisons et depuis longtemps, Noël est juste l'occasion de le faire. Mais d'abord, quelques petites énigmes pour être sûrs que c'est bien vous derrière ces téléphones. Prêts ?",
+        startButtonLabel: "Prêts ?",
 
-            // 2. Tu peux aussi autoriser d'autres variantes si tu le souhaites (optionnel)
-            alternativeCodes: ["KINDLE", "2026", "LIVRE"],
+        // Les 3 énigmes progressives
+        riddles: [
+            {
+                icon: "🕵️‍♂️",
+                theme: "Énigme 1 • OSS 117",
+                title: "La réplique culte",
+                question: "Complète cette réplique culte d'Hubert Bonisseur de La Bath devant le portrait du président René Coty : \"C'est notre Raïs à nous : c'est monsieur René Coty. Un grand homme. Il marquera l'Histoire. Il aime les Cochinchinois, les Malgaches, les Marocains, les Sénégalais… c'est donc...\"",
+                // Variantes acceptées (la casse, les accents et espaces multiples sont ignorés)
+                acceptedAnswers: ["TON AMI", "TONAMI"],
+                hint: "Deux mots très simples : \"c'est donc ___ ___\"."
+            },
+            {
+                icon: "🏊‍♂️🚴‍♂️🏃‍♂️",
+                theme: "Énigme 2 • Triathlon",
+                title: "La fournaise de Kona",
+                question: "À Kona (Hawaï), comment surnomme-t-on la mythique autoroute côtière bordée de champs de lave noirs où se joue le marathon de l'Ironman sous une chaleur écrasante ?",
+                acceptedAnswers: ["QUEEN K", "QUEENK", "QUEEN KA'AHUMANU", "QUEEN KA’AHUMANU", "QUEEN KAAHUMANU"],
+                hint: "\"Queen ___\" (une seule lettre, l'abréviation de Ka'ahumanu)."
+            },
+            {
+                icon: "🍺",
+                theme: "Énigme 3 • Bière",
+                title: "Le breuvage de Leipzig",
+                question: "Quel style de bière historique allemand, originaire de Leipzig, est brassé avec une pointe de sel et de la coriandre, lui donnant un goût acidulé et rafraîchissant ?",
+                acceptedAnswers: ["GOSE", "LA GOSE"],
+                hint: "Un nom court en 4 lettres qui commence par G (et rime avec \"pose\")."
+            }
+        ],
 
-            // 3. L'indice affiché si la personne clique sur "Besoin d'un petit indice ?"
-            hintText: "Indice : C'est un mot de 7 lettres qui désigne l'action de plonger dans un bon livre... (ou essaie « LECTURE » 😉)",
+        // Temps 1 de la révélation (juste après la 3e énigme)
+        introReveal: {
+            title: "Bravo, c'est bien vous !",
+            message: "Bravo, c'est bien vous, Hubert Bonisseur de La Bath et Larmina ! Voici votre cadeau de Noël bien mérité, qui vous sera livré sous peu par les lutins.",
+            buttonLabel: "Je veux savoir ce que c'est"
+        },
 
-            // 4. Le message chaleureux affiché une fois le cadeau révélé
-            personalMessage: "Prépare-toi à dévorer des centaines de romans, BD et histoires passionnantes où que tu sois, de jour comme de nuit ! J'espère que ce cadeau te fera autant plaisir que j'ai eu de joie à le choisir pour toi. ❤️"
+        // Temps 2 de la révélation (au clic sur "Je veux savoir ce que c'est")
+        finalReveal: {
+            giftTitle: "Une liseuse Kindle !",
+            personalMessage: "Pour emporter toutes vos prochaines lectures partout avec vous — en voyage, au soleil entre deux courses ou confortablement installés sur le canapé. Belles découvertes et très belles lectures avec votre nouvelle Kindle ! ❤️",
+            logisticsMessage: "Livraison assurée sous peu par les lutins dès que possible."
+        }
+    };
+
+    /**
+     * ===================================================================
+     * LOGIQUE DU PARCOURS EN 3 ÉNIGMES + RÉVÉLATION EN 2 TEMPS
+     * ===================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+        // Éléments du DOM
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const startGameBtn = document.getElementById('start-game-btn');
+        const startGameBtnText = document.getElementById('start-game-btn-text');
+        const storyIntroEl = document.getElementById('story-intro');
+        const lockScreen = document.getElementById('lock-screen');
+        const introRevealScreen = document.getElementById('intro-reveal-screen');
+        const revealScreen = document.getElementById('reveal-screen');
+        const codeForm = document.getElementById('code-form');
+        const secretInput = document.getElementById('secret-input');
+        const inputWrapper = document.getElementById('input-wrapper');
+        const feedbackMessage = document.getElementById('feedback-message');
+        const hintToggle = document.getElementById('hint-toggle');
+        const hintText = document.getElementById('hint-text');
+
+        // Éléments de la révélation en 2 temps
+        const introRevealTitleEl = document.getElementById('intro-reveal-title');
+        const introRevealTextEl = document.getElementById('intro-reveal-text');
+        const revealGiftBtn = document.getElementById('reveal-gift-btn');
+        const revealGiftBtnTextEl = document.getElementById('reveal-gift-btn-text');
+        const giftNameTitleEl = document.getElementById('gift-name-title');
+        const personalMessageEl = document.getElementById('personal-message');
+        const logisticsMessageEl = document.getElementById('logistics-message');
+        const replayConfettiBtn = document.getElementById('replay-confetti-btn');
+        const lockAgainBtn = document.getElementById('lock-again-btn');
+
+        // Éléments dynamiques de progression et d'énigme
+        const stepLabel = document.getElementById('step-label');
+        const stepPercent = document.getElementById('step-percent');
+        const progressBar = document.getElementById('progress-bar');
+        const stepIcon = document.getElementById('step-icon');
+        const stepTheme = document.getElementById('step-theme');
+        const stepTitle = document.getElementById('step-title');
+        const stepQuestion = document.getElementById('step-question');
+        const submitBtnText = document.getElementById('submit-btn-text');
+
+        // État de progression (0 = Énigme 1, 1 = Énigme 2, 2 = Énigme 3)
+        let currentStep = 0;
+
+        // Injection des textes personnalisés depuis CONFIG
+        storyIntroEl.textContent = CONFIG.storyIntro;
+        startGameBtnText.textContent = CONFIG.startButtonLabel;
+        introRevealTitleEl.textContent = CONFIG.introReveal.title;
+        introRevealTextEl.textContent = CONFIG.introReveal.message;
+        revealGiftBtnTextEl.textContent = CONFIG.introReveal.buttonLabel;
+        giftNameTitleEl.textContent = CONFIG.finalReveal.giftTitle;
+        personalMessageEl.textContent = CONFIG.finalReveal.personalMessage;
+        logisticsMessageEl.textContent = CONFIG.finalReveal.logisticsMessage;
+
+        // Passage de l'écran "Surprise" à la 1re énigme au clic sur "Prêts ?"
+        startGameBtn.addEventListener('click', () => {
+            welcomeScreen.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                welcomeScreen.classList.add('hidden');
+                lockScreen.classList.remove('hidden', 'opacity-0', 'scale-95');
+                lockScreen.classList.add('animate-fade-in-up');
+                secretInput.focus();
+            }, 300);
+        });
+
+        // Normalisation souple (ignore majuscules, accents, apostrophes et espaces multiples)
+        const normalize = (str) => {
+            return str
+                .trim()
+                .toUpperCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/['’]/g, "")
+                .replace(/[-_\s]+/g, " ");
         };
 
-        /**
-         * ===================================================================
-         * LOGIQUE DE L'APPLICATION (NE PAS MODIFIER SAUF BESOIN)
-         * ===================================================================
-         */
-        document.addEventListener('DOMContentLoaded', () => {
-            // Récupération des éléments du DOM
-            const lockScreen = document.getElementById('lock-screen');
-            const revealScreen = document.getElementById('reveal-screen');
-            const codeForm = document.getElementById('code-form');
-            const secretInput = document.getElementById('secret-input');
-            const inputWrapper = document.getElementById('input-wrapper');
-            const errorMessage = document.getElementById('error-message');
-            const hintToggle = document.getElementById('hint-toggle');
-            const hintTextEl = document.getElementById('hint-text');
-            const personalMessageEl = document.getElementById('personal-message');
-            const replayConfettiBtn = document.getElementById('replay-confetti-btn');
-            const lockAgainBtn = document.getElementById('lock-again-btn');
+        // Mise à jour de l'affichage pour l'énigme courante
+        const renderStep = () => {
+            const totalSteps = CONFIG.riddles.length;
+            const percent = Math.round(((currentStep + 1) / totalSteps) * 100);
+            const riddle = CONFIG.riddles[currentStep];
 
-            // Injection des textes personnalisés depuis CONFIG
-            hintTextEl.textContent = CONFIG.hintText;
-            personalMessageEl.textContent = CONFIG.personalMessage;
+            stepLabel.textContent = `Énigme ${currentStep + 1} / ${totalSteps}`;
+            stepPercent.textContent = `${percent}%`;
+            progressBar.style.width = `${percent}%`;
 
-            // Normalisation des codes valides (majuscules, sans accents ni espaces superflus)
-            const normalize = (str) => {
-                return str
-                    .trim()
-                    .toUpperCase()
-                    .normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, "");
-            };
+            // Mise à jour des 3 badges de progression
+            for (let i = 0; i < totalSteps; i++) {
+                const badge = document.getElementById(`badge-${i}`);
+                const badgeVal = document.getElementById(`badge-val-${i}`);
+                const titleLabel = badge.querySelector('div:first-child');
 
-            const validCodes = [
-                normalize(CONFIG.secretCode),
-                ...CONFIG.alternativeCodes.map(normalize)
-            ];
-
-            // Affichage / masquage de l'indice
-            hintToggle.addEventListener('click', () => {
-                hintTextEl.classList.toggle('hidden');
-            });
-
-            // Effacer l'état d'erreur dès que l'utilisateur tape à nouveau
-            secretInput.addEventListener('input', () => {
-                if (!errorMessage.classList.contains('hidden')) {
-                    errorMessage.classList.add('hidden');
-                    secretInput.classList.remove('border-rose-400', 'bg-rose-50/40');
-                    secretInput.classList.add('border-amber-200/80');
-                }
-            });
-
-            // Soumission du formulaire de code secret
-            codeForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const userAttempt = normalize(secretInput.value);
-
-                if (userAttempt !== "" && validCodes.includes(userAttempt)) {
-                    // Code correct -> Révélation du cadeau !
-                    unlockGift();
+                if (i < currentStep) {
+                    // Énigme déjà résolue
+                    badge.className = "rounded-2xl p-2.5 bg-emerald-50/90 border border-emerald-300 transition-all duration-300 shadow-sm";
+                    titleLabel.className = "text-[10px] uppercase tracking-wider font-bold text-emerald-700";
+                    badgeVal.className = "text-xs font-bold text-emerald-800 mt-0.5";
+                    badgeVal.textContent = "✅ Validée";
+                } else if (i === currentStep) {
+                    // Énigme en cours
+                    badge.className = "rounded-2xl p-2.5 bg-amber-50/90 border border-amber-300 transition-all duration-300 shadow-sm";
+                    titleLabel.className = "text-[10px] uppercase tracking-wider font-bold text-amber-800";
+                    badgeVal.className = "text-xs font-semibold text-amber-700 mt-0.5";
+                    badgeVal.textContent = "⏳ En cours";
                 } else {
-                    // Code incorrect -> Animation de secousse et message d'erreur
-                    triggerError();
+                    // Énigme future
+                    badge.className = "rounded-2xl p-2.5 bg-white/60 border border-amber-200/70 transition-all duration-300";
+                    titleLabel.className = "text-[10px] uppercase tracking-wider font-bold text-slate-400";
+                    badgeVal.className = "text-xs font-semibold text-slate-400 mt-0.5";
+                    badgeVal.textContent = "🔒 À venir";
                 }
-            });
-
-            // Fonction d'erreur visuelle avec animation shake
-            function triggerError() {
-                errorMessage.classList.remove('hidden');
-                secretInput.classList.remove('border-amber-200/80');
-                secretInput.classList.add('border-rose-400', 'bg-rose-50/40');
-
-                // Relancer l'animation shake proprement
-                inputWrapper.classList.remove('animate-shake');
-                void inputWrapper.offsetWidth; // Force le recalcul du style (reflow)
-                inputWrapper.classList.add('animate-shake');
-
-                secretInput.focus();
-                secretInput.select();
             }
 
-            // Transition fluide vers l'écran de révélation
-            function unlockGift() {
-                errorMessage.classList.add('hidden');
+            // Contenu de l'énigme
+            stepIcon.textContent = riddle.icon;
+            stepTheme.textContent = riddle.theme;
+            stepTitle.textContent = riddle.title;
+            stepQuestion.textContent = riddle.question;
+            hintText.textContent = `💡 ${riddle.hint}`;
+            submitBtnText.textContent = currentStep === totalSteps - 1
+                ? "Valider la dernière énigme ✨"
+                : "Valider";
+
+            // Réinitialisation du champ, des messages et de l'indice
+            secretInput.value = '';
+            secretInput.placeholder = "Ta réponse ici...";
+            feedbackMessage.classList.add('hidden');
+            hintText.classList.add('hidden');
+            secretInput.classList.remove('border-rose-400', 'bg-rose-50/50', 'border-emerald-400', 'bg-emerald-50/50');
+            secretInput.classList.add('border-amber-200/80');
+        };
+
+        // Initialisation immédiate à l'ouverture de la page
+        renderStep();
+
+        // Afficher / Masquer l'indice de l'énigme en cours
+        hintToggle.addEventListener('click', () => {
+            hintText.classList.toggle('hidden');
+        });
+
+        // Réinitialiser le style d'erreur dès que l'utilisateur retape
+        secretInput.addEventListener('input', () => {
+            if (!feedbackMessage.classList.contains('hidden')) {
+                feedbackMessage.classList.add('hidden');
+                secretInput.classList.remove('border-rose-400', 'bg-rose-50/50');
+                secretInput.classList.add('border-amber-200/80');
+            }
+        });
+
+        // Affiche un message d'encouragement avec animation de secousse
+        const showError = (msg) => {
+            feedbackMessage.textContent = msg;
+            feedbackMessage.className = "text-sm font-medium rounded-xl py-2.5 px-4 transition-all text-rose-700 bg-rose-100/85 border border-rose-200";
+            secretInput.classList.remove('border-amber-200/80');
+            secretInput.classList.add('border-rose-400', 'bg-rose-50/50');
+
+            inputWrapper.classList.remove('animate-shake');
+            void inputWrapper.offsetWidth; // Force le recalcul CSS pour rejouer l'animation
+            inputWrapper.classList.add('animate-shake');
+            secretInput.focus();
+        };
+
+        // Affiche un message de réussite avant la transition fluide
+        const showSuccess = (msg) => {
+            feedbackMessage.textContent = msg;
+            feedbackMessage.className = "text-sm font-semibold rounded-xl py-2.5 px-4 transition-all text-emerald-800 bg-emerald-100/90 border border-emerald-300";
+            secretInput.classList.remove('border-amber-200/80', 'border-rose-400');
+            secretInput.classList.add('border-emerald-400', 'bg-emerald-50/60');
+        };
+
+        // Validation du formulaire (clic sur "Valider" ou touche Entrée)
+        codeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const userAnswer = normalize(secretInput.value);
+
+            if (!userAnswer) {
+                showError("Écris d'abord ta réponse avant de valider !");
+                return;
+            }
+
+            const currentRiddle = CONFIG.riddles[currentStep];
+            const isCorrect = currentRiddle.acceptedAnswers.some(ans => normalize(ans) === userAnswer);
+
+            if (isCorrect) {
+                if (currentStep < CONFIG.riddles.length - 1) {
+                    // Transition fluide vers l'énigme suivante
+                    const nextMsg = currentStep === 0
+                        ? "✨ Bien joué ! Cap sur l'énigme 2..."
+                        : "✨ Super ! Plus qu'une énigme avant la suite...";
+                    showSuccess(nextMsg);
+                    setTimeout(() => {
+                        currentStep++;
+                        renderStep();
+                        secretInput.focus();
+                    }, 900);
+                } else {
+                    // Énigme 3 validée -> Affichage du Temps 1 (mot personnel)
+                    showSuccess("🎉 Toutes les énigmes sont résolues !");
+                    setTimeout(() => {
+                        showPersonalIntro();
+                    }, 650);
+                }
+            } else {
+                const encouragements = [
+                    "❌ Pas tout à fait ! Essaie encore (n'hésite pas à regarder l'indice).",
+                    "❌ Ce n'est pas ça, creuse encore un peu !",
+                    "❌ Presque... tente une autre réponse !"
+                ];
+                const msg = encouragements[Math.floor(Math.random() * encouragements.length)];
+                showError(msg);
+            }
+        });
+
+        // Temps 1 : Afficher l'écran du mot personnel avec petite pluie de confettis
+        const showPersonalIntro = () => {
+            lockScreen.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
                 lockScreen.classList.add('hidden');
-                
+                introRevealScreen.classList.remove('hidden', 'opacity-0', 'scale-95');
+                introRevealScreen.classList.add('animate-fade-in-up');
+                launchConfetti(45);
+            }, 320);
+        };
+
+        // Temps 2 : Clic sur "Je veux savoir ce que c'est" -> Grande célébration + Kindle
+        revealGiftBtn.addEventListener('click', () => {
+            introRevealScreen.classList.remove('animate-fade-in-up');
+            introRevealScreen.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                introRevealScreen.classList.add('hidden');
                 revealScreen.classList.remove('hidden');
                 revealScreen.classList.add('animate-fade-in-up');
+                launchConfetti(160);
+            }, 320);
+        });
 
-                // Lancement de l'explosion festive de confettis
-                launchConfetti();
+        // Réinitialiser et rejouer depuis le début
+        lockAgainBtn.addEventListener('click', () => {
+            revealScreen.classList.add('hidden');
+            revealScreen.classList.remove('animate-fade-in-up');
+            introRevealScreen.classList.add('hidden');
+            introRevealScreen.classList.remove('animate-fade-in-up', 'opacity-0', 'scale-95');
+            lockScreen.classList.add('hidden', 'opacity-0', 'scale-95');
+            lockScreen.classList.remove('animate-fade-in-up');
+            welcomeScreen.classList.remove('hidden', 'opacity-0', 'scale-95');
+            welcomeScreen.classList.add('animate-fade-in-up');
+            currentStep = 0;
+            renderStep();
+        });
+
+        // Relancer l'animation de confettis
+        replayConfettiBtn.addEventListener('click', () => {
+            launchConfetti(160);
+        });
+
+        /**
+         * ===============================================================
+         * MOTEUR DE CONFETTIS EN PUR CANVAS / JAVASCRIPT (SANS DÉPENDANCE)
+         * ===============================================================
+         */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+        let animationFrameId = null;
+
+        const resizeCanvas = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#f59e0b', '#f97316', '#f43f5e', '#10b981', '#3b82f6', '#eab308', '#ec4899'];
+
+        function launchConfetti(count = 150) {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            confettiParticles = [];
+
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 6,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3.5 + 2,
+                    speedX: Math.random() * 3 - 1.5,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 8 - 4
+                });
             }
 
-            // Bouton pour relancer les confettis
-            replayConfettiBtn.addEventListener('click', () => {
-                launchConfetti();
-            });
+            animateConfetti();
+        }
 
-            // Bouton pour reverrouiller l'écran (pratique pour tester ou faire deviner à quelqu'un d'autre)
-            lockAgainBtn.addEventListener('click', () => {
-                revealScreen.classList.add('hidden');
-                revealScreen.classList.remove('animate-fade-in-up');
-                
-                lockScreen.classList.remove('hidden');
-                lockScreen.classList.add('animate-fade-in-up');
-                
-                secretInput.value = '';
-                hintTextEl.classList.add('hidden');
-                secretInput.focus();
-            });
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let activeParticles = 0;
 
-            /**
-             * ===================================================================
-             * MOTEUR DE CONFETTIS EN CANVAS (SANS DÉPENDANCE EXTERNE)
-             * ===================================================================
-             */
-            const canvas = document.getElementById('confetti-canvas');
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            let animationId = null;
+            confettiParticles.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.02) * 0.6;
+                p.rotation += p.rotationSpeed;
 
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
-
-            const confettiColors = [
-                '#f59e0b', // Ambre doré
-                '#f43f5e', // Rose festif
-                '#10b981', // Émeraude
-                '#3b82f6', // Bleu vif
-                '#8b5cf6', // Violet
-                '#fbbf24'  // Jaune soleil
-            ];
-
-            function createParticles(count = 130) {
-                const newParticles = [];
-                for (let i = 0; i < count; i++) {
-                    newParticles.push({
-                        x: canvas.width * (0.2 + Math.random() * 0.6),
-                        y: canvas.height * 0.45,
-                        vx: (Math.random() - 0.5) * 16,
-                        vy: (Math.random() - 0.85) * 18 - 4,
-                        size: Math.random() * 8 + 5,
-                        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-                        rotation: Math.random() * 360,
-                        rotationSpeed: (Math.random() - 0.5) * 12,
-                        gravity: 0.35 + Math.random() * 0.15,
-                        drag: 0.97,
-                        opacity: 1,
-                        shape: Math.random() > 0.4 ? 'rect' : 'circle'
-                    });
-                }
-                return newParticles;
-            }
-
-            function renderConfetti() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                particles.forEach((p, index) => {
-                    p.vx *= p.drag;
-                    p.vy *= p.drag;
-                    p.vy += p.gravity;
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.rotation += p.rotationSpeed;
-
-                    if (p.y > canvas.height * 0.85) {
-                        p.opacity -= 0.025;
-                    }
-
+                if (p.y < canvas.height + 20) {
+                    activeParticles++;
                     ctx.save();
-                    ctx.globalAlpha = Math.max(0, p.opacity);
                     ctx.translate(p.x, p.y);
                     ctx.rotate((p.rotation * Math.PI) / 180);
                     ctx.fillStyle = p.color;
-
-                    if (p.shape === 'rect') {
-                        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-                    } else {
-                        ctx.beginPath();
-                        ctx.arc(0, 0, p.size / 2.5, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
                     ctx.restore();
-                });
-
-                particles = particles.filter(p => p.opacity > 0 && p.y < canvas.height + 30);
-
-                if (particles.length > 0) {
-                    animationId = requestAnimationFrame(renderConfetti);
-                } else {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    animationId = null;
                 }
-            }
+            });
 
-            function launchConfetti() {
-                particles = particles.concat(createParticles(140));
-                if (!animationId) {
-                    renderConfetti();
-                }
+            if (activeParticles > 0) {
+                animationFrameId = requestAnimationFrame(animateConfetti);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
             }
-        });
-    </script>
+        }
+    });
+</script>
 </body>
 </html>
