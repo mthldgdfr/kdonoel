@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une surprise t'attend... 🎁</title>
+    
+    <!-- Chargement de Tailwind CSS pour la mise en page et le design responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chargement de polices Google Fonts élégantes et chaleureuses -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Configuration personnalisée des polices et animations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'shake': 'shake 0.45s cubic-bezier(.36,.07,.19,.97) both',
+                        'fade-in-up': 'fadeInUp 0.7s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(24px) scale(0.97)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Dégradé de fond chaleureux et festif */
+        body {
+            background: radial-gradient(circle at top left, #fef3c7 0%, #fde68a 25%, #fed7aa 55%, #fecdd3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Effet Glassmorphism (verre dépoli) pour la carte centrale */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 25px 50px -12px rgba(180, 83, 9, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Canvas des confettis en arrière-plan/premier-plan sans bloquer les clics */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Effet subtil d'écran e-ink sur l'illustration Kindle */
+        .e-ink-screen {
+            background: linear-gradient(145deg, #f4f1ea 0%, #e9e4d8 100%);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 text-slate-800 antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Canvas pour l'animation festive de confettis -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Conteneur principal centré -->
+    <main class="w-full max-w-lg relative z-10">
+
+        <!-- =================================================================== -->
+        <!-- ÉCRAN 1 : ÉCRAN DE VERROUILLAGE / SAISIE DU CODE SECRET             -->
+        <!-- =================================================================== -->
+        <section id="lock-screen" class="glass-card rounded-3xl p-7 sm:p-10 text-center transition-all duration-500">
+            
+            <!-- Icône cadeau animée -->
+            <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 flex items-center justify-center shadow-lg shadow-amber-500/25 mb-6 animate-float">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+                </svg>
+            </div>
+
+            <!-- Titre et sous-titre accueillants -->
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-amber-100 text-amber-800 mb-3">
+                Surprise Privée ✨
+            </span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-3 leading-tight">
+                Une surprise t'attend...
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mb-7 leading-relaxed">
+                Entre le code secret ci-dessous pour découvrir quel cadeau j'ai préparé spécialement pour toi.
+            </p>
+
+            <!-- Formulaire de saisie du code -->
+            <form id="code-form" class="space-y-4" novalidate>
+                <div id="input-wrapper" class="relative">
+                    <input 
+                        type="text" 
+                        id="secret-input" 
+                        autocomplete="off"
+                        autocapitalize="characters"
+                        placeholder="Entre le code secret..."
+                        aria-label="Code secret"
+                        class="w-full px-5 py-4 text-center text-lg sm:text-xl font-bold tracking-widest uppercase rounded-2xl bg-white/90 border-2 border-amber-200/80 text-slate-800 placeholder:text-slate-400 placeholder:font-normal placeholder:tracking-normal placeholder:normal-case focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 transition-all shadow-sm"
+                    >
+                </div>
+
+                <!-- Message d'erreur bienveillant (masqué par défaut) -->
+                <div id="error-message" class="hidden text-sm font-medium text-rose-600 bg-rose-50/90 border border-rose-200 rounded-xl py-2.5 px-4 transition-all">
+                    Oups ! Ce n'est pas le bon code. Essaie encore ou regarde l'indice ci-dessous 💫
+                </div>
+
+                <!-- Bouton de déverrouillage -->
+                <button 
+                    type="submit"
+                    class="w-full py-4 px-6 rounded-2xl font-semibold text-white text-base sm:text-lg bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:via-orange-600 hover:to-rose-600 active:scale-[0.98] shadow-lg shadow-orange-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>Débloquer mon cadeau</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Bouton d'indice optionnel et discret -->
+            <div class="mt-6 pt-5 border-t border-slate-200/60">
+                <button 
+                    type="button" 
+                    id="hint-toggle"
+                    class="text-xs sm:text-sm font-medium text-slate-500 hover:text-amber-700 transition-colors inline-flex items-center gap-1.5 cursor-pointer py-1 px-2 rounded-lg"
+                >
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    <span>Besoin d'un petit indice ?</span>
+                </button>
+                <p id="hint-text" class="hidden mt-2 text-xs sm:text-sm text-amber-800 bg-amber-50/90 border border-amber-200/70 rounded-xl p-3">
+                    <!-- Texte de l'indice injecté dynamiquement depuis la configuration JS -->
+                </p>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- ÉCRAN 2 : RÉVÉLATION DU CADEAU (UNE LISEUSE KINDLE)                 -->
+        <!-- =================================================================== -->
+        <section id="reveal-screen" class="hidden glass-card rounded-3xl p-7 sm:p-10 text-center">
+            
+            <!-- Badge de célébration -->
+            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 mb-4 shadow-sm">
+                <span>🎉 Code validé ! Surprise débloquée</span>
+            </div>
+
+            <!-- Titre principal de révélation -->
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-2 leading-tight">
+                Félicitations !
+            </h2>
+            <p class="text-lg sm:text-xl font-medium text-amber-700 mb-6">
+                Ton cadeau est... <strong class="font-bold text-slate-900 underline decoration-amber-400 decoration-4 underline-offset-4">Une liseuse Kindle !</strong>
+            </p>
+
+            <!-- Illustration SVG détaillée et élégante d'une liseuse Kindle -->
+            <div class="my-6 flex justify-center">
+                <div class="relative animate-float">
+                    <!-- Halo lumineux doux derrière la liseuse -->
+                    <div class="absolute -inset-3 bg-gradient-to-tr from-amber-300/40 via-orange-200/40 to-rose-300/40 rounded-[2.2rem] blur-xl"></div>
+                    
+                    <!-- Cadre physique de la liseuse Kindle -->
+                    <div class="relative w-56 sm:w-64 bg-slate-900 rounded-[1.75rem] p-3.5 pb-6 shadow-2xl border border-slate-700/80 mx-auto">
+                        <!-- Capteur de luminosité discret en haut -->
+                        <div class="w-1.5 h-1.5 rounded-full bg-slate-700 mx-auto mb-2.5"></div>
+                        
+                        <!-- Écran E-Ink papier numérique -->
+                        <div class="e-ink-screen rounded-xl p-4 sm:p-5 text-left text-slate-800 border border-slate-300/80 relative overflow-hidden">
+                            <!-- En-tête de page de livre -->
+                            <div class="flex justify-between items-center text-[9px] uppercase tracking-widest text-slate-500 border-b border-slate-300/80 pb-1.5 mb-3 font-semibold">
+                                <span>Chapitre I</span>
+                                <span>100%</span>
+                            </div>
+
+                            <!-- Icône livre ouvert minimaliste -->
+                            <div class="flex justify-center my-2 text-slate-700">
+                                <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+
+                            <!-- Citation affichée sur l'écran de la Kindle -->
+                            <p class="font-serif italic text-sm sm:text-base text-center text-slate-900 leading-snug my-2">
+                                « Des milliers d'histoires à emporter partout avec toi... »
+                            </p>
+
+                            <!-- Lignes de texte simulées façon roman -->
+                            <div class="space-y-1.5 mt-3 opacity-60">
+                                <div class="h-1.5 bg-slate-400 rounded-full w-full"></div>
+                                <div class="h-1.5 bg-slate-400 rounded-full w-11/12"></div>
+                                <div class="h-1.5 bg-slate-400 rounded-full w-4/5"></div>
+                            </div>
+
+                            <!-- Pied de page E-ink -->
+                            <div class="mt-4 pt-1.5 border-t border-slate-300/70 flex justify-between text-[8px] text-slate-500 font-medium">
+                                <span>Emplacement 1</span>
+                                <span>Prête à lire</span>
+                            </div>
+                        </div>
+
+                        <!-- Logo "kindle" discret en bas du cadre -->
+                        <div class="mt-3 text-center">
+                            <span class="text-slate-400 font-sans text-xs tracking-[0.22em] font-semibold lowercase">
+                                kindle
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message personnalisé chaleureux -->
+            <div class="bg-white/75 rounded-2xl p-4 sm:p-5 border border-amber-100 shadow-sm mb-6">
+                <p id="personal-message" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                    <!-- Le message personnalisé est injecté depuis la configuration JS -->
+                </p>
+            </div>
+
+            <!-- Boutons d'actions secondaires (relancer les confettis / reverrouiller) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button 
+                    type="button" 
+                    id="replay-confetti-btn"
+                    class="w-full sm:w-auto px-5 py-3 rounded-xl font-semibold text-sm bg-amber-500 hover:bg-amber-600 text-white shadow-md shadow-amber-500/20 transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                    <span>🎊 Relancer les confettis</span>
+                </button>
+                <button 
+                    type="button" 
+                    id="lock-again-btn"
+                    class="w-full sm:w-auto px-5 py-3 rounded-xl font-medium text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-1.5"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span>Reverrouiller</span>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- SCRIPT DE CONFIGURATION ET D'INTERACTIVITÉ                          -->
+    <!-- =================================================================== -->
+    <script>
+        /**
+         * ===================================================================
+         * CONFIGURATION FACILE À PERSONNALISER
+         * Modifie simplement les valeurs ci-dessous selon tes envies !
+         * ===================================================================
+         */
+        const CONFIG = {
+            // 1. Le code secret à deviner (la vérification ignore les majuscules/minuscules et espaces)
+            secretCode: "LECTURE",
+
+            // 2. Tu peux aussi autoriser d'autres variantes si tu le souhaites (optionnel)
+            alternativeCodes: ["KINDLE", "2026", "LIVRE"],
+
+            // 3. L'indice affiché si la personne clique sur "Besoin d'un petit indice ?"
+            hintText: "Indice : C'est un mot de 7 lettres qui désigne l'action de plonger dans un bon livre... (ou essaie « LECTURE » 😉)",
+
+            // 4. Le message chaleureux affiché une fois le cadeau révélé
+            personalMessage: "Prépare-toi à dévorer des centaines de romans, BD et histoires passionnantes où que tu sois, de jour comme de nuit ! J'espère que ce cadeau te fera autant plaisir que j'ai eu de joie à le choisir pour toi. ❤️"
+        };
+
+        /**
+         * ===================================================================
+         * LOGIQUE DE L'APPLICATION (NE PAS MODIFIER SAUF BESOIN)
+         * ===================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Récupération des éléments du DOM
+            const lockScreen = document.getElementById('lock-screen');
+            const revealScreen = document.getElementById('reveal-screen');
+            const codeForm = document.getElementById('code-form');
+            const secretInput = document.getElementById('secret-input');
+            const inputWrapper = document.getElementById('input-wrapper');
+            const errorMessage = document.getElementById('error-message');
+            const hintToggle = document.getElementById('hint-toggle');
+            const hintTextEl = document.getElementById('hint-text');
+            const personalMessageEl = document.getElementById('personal-message');
+            const replayConfettiBtn = document.getElementById('replay-confetti-btn');
+            const lockAgainBtn = document.getElementById('lock-again-btn');
+
+            // Injection des textes personnalisés depuis CONFIG
+            hintTextEl.textContent = CONFIG.hintText;
+            personalMessageEl.textContent = CONFIG.personalMessage;
+
+            // Normalisation des codes valides (majuscules, sans accents ni espaces superflus)
+            const normalize = (str) => {
+                return str
+                    .trim()
+                    .toUpperCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "");
+            };
+
+            const validCodes = [
+                normalize(CONFIG.secretCode),
+                ...CONFIG.alternativeCodes.map(normalize)
+            ];
+
+            // Affichage / masquage de l'indice
+            hintToggle.addEventListener('click', () => {
+                hintTextEl.classList.toggle('hidden');
+            });
+
+            // Effacer l'état d'erreur dès que l'utilisateur tape à nouveau
+            secretInput.addEventListener('input', () => {
+                if (!errorMessage.classList.contains('hidden')) {
+                    errorMessage.classList.add('hidden');
+                    secretInput.classList.remove('border-rose-400', 'bg-rose-50/40');
+                    secretInput.classList.add('border-amber-200/80');
+                }
+            });
+
+            // Soumission du formulaire de code secret
+            codeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userAttempt = normalize(secretInput.value);
+
+                if (userAttempt !== "" && validCodes.includes(userAttempt)) {
+                    // Code correct -> Révélation du cadeau !
+                    unlockGift();
+                } else {
+                    // Code incorrect -> Animation de secousse et message d'erreur
+                    triggerError();
+                }
+            });
+
+            // Fonction d'erreur visuelle avec animation shake
+            function triggerError() {
+                errorMessage.classList.remove('hidden');
+                secretInput.classList.remove('border-amber-200/80');
+                secretInput.classList.add('border-rose-400', 'bg-rose-50/40');
+
+                // Relancer l'animation shake proprement
+                inputWrapper.classList.remove('animate-shake');
+                void inputWrapper.offsetWidth; // Force le recalcul du style (reflow)
+                inputWrapper.classList.add('animate-shake');
+
+                secretInput.focus();
+                secretInput.select();
+            }
+
+            // Transition fluide vers l'écran de révélation
+            function unlockGift() {
+                errorMessage.classList.add('hidden');
+                lockScreen.classList.add('hidden');
+                
+                revealScreen.classList.remove('hidden');
+                revealScreen.classList.add('animate-fade-in-up');
+
+                // Lancement de l'explosion festive de confettis
+                launchConfetti();
+            }
+
+            // Bouton pour relancer les confettis
+            replayConfettiBtn.addEventListener('click', () => {
+                launchConfetti();
+            });
+
+            // Bouton pour reverrouiller l'écran (pratique pour tester ou faire deviner à quelqu'un d'autre)
+            lockAgainBtn.addEventListener('click', () => {
+                revealScreen.classList.add('hidden');
+                revealScreen.classList.remove('animate-fade-in-up');
+                
+                lockScreen.classList.remove('hidden');
+                lockScreen.classList.add('animate-fade-in-up');
+                
+                secretInput.value = '';
+                hintTextEl.classList.add('hidden');
+                secretInput.focus();
+            });
+
+            /**
+             * ===================================================================
+             * MOTEUR DE CONFETTIS EN CANVAS (SANS DÉPENDANCE EXTERNE)
+             * ===================================================================
+             */
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId = null;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const confettiColors = [
+                '#f59e0b', // Ambre doré
+                '#f43f5e', // Rose festif
+                '#10b981', // Émeraude
+                '#3b82f6', // Bleu vif
+                '#8b5cf6', // Violet
+                '#fbbf24'  // Jaune soleil
+            ];
+
+            function createParticles(count = 130) {
+                const newParticles = [];
+                for (let i = 0; i < count; i++) {
+                    newParticles.push({
+                        x: canvas.width * (0.2 + Math.random() * 0.6),
+                        y: canvas.height * 0.45,
+                        vx: (Math.random() - 0.5) * 16,
+                        vy: (Math.random() - 0.85) * 18 - 4,
+                        size: Math.random() * 8 + 5,
+                        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                        rotation: Math.random() * 360,
+                        rotationSpeed: (Math.random() - 0.5) * 12,
+                        gravity: 0.35 + Math.random() * 0.15,
+                        drag: 0.97,
+                        opacity: 1,
+                        shape: Math.random() > 0.4 ? 'rect' : 'circle'
+                    });
+                }
+                return newParticles;
+            }
+
+            function renderConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p, index) => {
+                    p.vx *= p.drag;
+                    p.vy *= p.drag;
+                    p.vy += p.gravity;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rotation += p.rotationSpeed;
+
+                    if (p.y > canvas.height * 0.85) {
+                        p.opacity -= 0.025;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+
+                    if (p.shape === 'rect') {
+                        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size / 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                });
+
+                particles = particles.filter(p => p.opacity > 0 && p.y < canvas.height + 30);
+
+                if (particles.length > 0) {
+                    animationId = requestAnimationFrame(renderConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    animationId = null;
+                }
+            }
+
+            function launchConfetti() {
+                particles = particles.concat(createParticles(140));
+                if (!animationId) {
+                    renderConfetti();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
